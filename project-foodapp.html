@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZestEats – Food Delivery App UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #ff6b35;
+      --orange-dark: #e8501a;
+      --yellow: #ffd166;
+      --dark: #1a1a2e;
+      --text: #2d2d2d;
+      --muted: #777;
+      --bg: #fff9f5;
+      --white: #fff;
+      --border: #ffe8d6;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 16px 48px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+    .logo span { color: var(--orange); }
+    nav a.back { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    nav a.back:hover { color: var(--orange); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #ff6b35 100%);
+      padding: 80px 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '🍕🍔🌮🍜🍣';
+      position: absolute; font-size: 8rem; opacity: .06;
+      top: -20px; left: 0; right: 0; letter-spacing: 20px;
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(255,209,102,.2); color: var(--yellow);
+      padding: 5px 16px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem,5vw,3.6rem); color: white; margin-bottom: 16px; line-height: 1.15; }
+    .hero h1 em { font-style: italic; color: var(--yellow); }
+    .hero p { color: rgba(255,255,255,.75); font-size: 1rem; max-width: 520px; margin: 0 auto 32px; }
+    .hero-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .chip { background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.2); padding: 6px 16px; border-radius: 999px; font-size: .82rem; }
+
+    /* SECTIONS */
+    .section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+    .sec-tag { display: inline-block; background: #fff0e8; color: var(--orange); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 4px 14px; border-radius: 999px; margin-bottom: 12px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.2rem); color: var(--dark); margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: .95rem; margin-bottom: 48px; }
+
+    /* OVERVIEW GRID */
+    .overview-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+    .ov-card { background: white; border: 1.5px solid var(--border); border-radius: 14px; padding: 28px; text-align: center; }
+    .ov-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .ov-card h4 { font-size: .97rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .ov-card p { font-size: .84rem; color: var(--muted); }
+
+    /* SCREENS GRID */
+    .screens-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+    .screen-card { border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); background: white; }
+    .screen-img { height: 260px; display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-direction: column; gap: 10px; }
+    .s1 { background: linear-gradient(135deg, #ff6b35, #ffd166); }
+    .s2 { background: linear-gradient(135deg, #1a1a2e, #ff6b35); }
+    .s3 { background: linear-gradient(135deg, #2d6a4f, #52b788); }
+    .s4 { background: linear-gradient(135deg, #7b2d8b, #c77dff); }
+    .s5 { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+    .s6 { background: linear-gradient(135deg, #c62828, #ef9a9a); }
+    .screen-label { padding: 14px 16px; }
+    .screen-label h4 { font-size: .92rem; font-weight: 700; color: var(--dark); }
+    .screen-label p { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+
+    /* COLORS */
+    .palette { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+    .swatch { text-align: center; }
+    .swatch-circle { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 6px; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+    .swatch span { font-size: .72rem; color: var(--muted); font-weight: 600; }
+
+    /* BACK BUTTON */
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: white; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: .9rem; transition: background .2s; margin-top: 16px; }
+    .back-btn:hover { background: var(--orange-dark); }
+
+    footer { background: var(--dark); color: rgba(255,255,255,.4); text-align: center; padding: 24px; font-size: .82rem; }
+
+    @media (max-width: 768px) {
+      nav, .section { padding-left: 20px; padding-right: 20px; }
+      .hero { padding: 60px 20px; }
+      .overview-grid, .screens-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .overview-grid, .screens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Zest<span>Eats</span></div>
+    <a href="index.html" class="back">← Back to Portfolio</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">UI/UX Case Study</div>
+    <h1>ZestEats — <em>Food Delivery</em><br/>Mobile App</h1>
+    <p>A seamless food ordering experience designed for speed, simplicity, and appetite-triggering visuals.</p>
+    <div class="hero-chips">
+      <span class="chip">📱 Mobile App</span>
+      <span class="chip">🎨 UI Design</span>
+      <span class="chip">🔄 UX Flow</span>
+      <span class="chip">📐 Figma</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section">
+    <div class="sec-tag">Overview</div>
+    <h2>Project Overview</h2>
+    <p class="sub">ZestEats is a food delivery app UI designed for fast, enjoyable ordering with minimal friction.</p>
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="ov-icon">🎯</div>
+        <h4>Problem</h4>
+        <p>Existing food apps are cluttered and slow. Users abandon orders due to complex navigation and poor visual hierarchy.</p>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">💡</div>
+        <h4>Solution</h4>
+        <p>A clean, card-based UI with smart filters, one-tap reorder, and appetite-first visual design to reduce order time.</p>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">📊</div>
+        <h4>Result</h4>
+        <p>Streamlined 5-step order flow reduced to 3 steps. Large food photography drives higher engagement and conversion.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENS -->
+  <div class="section" style="background:white; max-width:100%; padding:80px 48px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <div class="sec-tag">App Screens</div>
+      <h2>Key App Screens</h2>
+      <p class="sub">6 core screens covering the complete user journey from discovery to order confirmation.</p>
+      <div class="screens-grid">
+        <div class="screen-card">
+          <div class="screen-img s1"><span>🏠</span><small style="color:white;font-size:.8rem;">Home Screen</small></div>
+          <div class="screen-label"><h4>Home / Discovery</h4><p>Personalized feed, trending restaurants, and quick category filters</p></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-img s2"><span>🍕</span><small style="color:white;font-size:.8rem;">Restaurant Page</small></div>
+          <div class="screen-label"><h4>Restaurant Detail</h4><p>Menu browsing with high-quality food photos and item customisation</p></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-img s3"><span>🛒</span><small style="color:white;font-size:.8rem;">Cart</small></div>
+          <div class="screen-label"><h4>Cart & Review</h4><p>Clean cart with item editing, offers applied, and clear total breakdown</p></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-img s4"><span>💳</span><small style="color:white;font-size:.8rem;">Payment</small></div>
+          <div class="screen-label"><h4>Checkout & Payment</h4><p>One-tap payment options — UPI, cards, wallets — with saved addresses</p></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-img s5"><span>📍</span><small style="color:white;font-size:.8rem;">Tracking</small></div>
+          <div class="screen-label"><h4>Live Order Tracking</h4><p>Real-time map tracking with estimated delivery time and driver info</p></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-img s6"><span>⭐</span><small style="color:white;font-size:.8rem;">Review</small></div>
+          <div class="screen-label"><h4>Rating & Review</h4><p>Post-delivery quick rating with photo upload and reorder shortcut</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLORS & TYPOGRAPHY -->
+  <div class="section">
+    <div class="sec-tag">Design System</div>
+    <h2>Colors & Typography</h2>
+    <p class="sub">Warm, energetic tones that stimulate appetite while maintaining clarity and readability.</p>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-circle" style="background:#ff6b35;"></div><span>Zest Orange<br/>#ff6b35</span></div>
+      <div class="swatch"><div class="swatch-circle" style="background:#ffd166;"></div><span>Warm Yellow<br/>#ffd166</span></div>
+      <div class="swatch"><div class="swatch-circle" style="background:#1a1a2e;"></div><span>Deep Navy<br/>#1a1a2e</span></div>
+      <div class="swatch"><div class="swatch-circle" style="background:#52b788;"></div><span>Fresh Green<br/>#52b788</span></div>
+      <div class="swatch"><div class="swatch-circle" style="background:#fff9f5; border:2px solid #ffe8d6;"></div><span>Cream BG<br/>#fff9f5</span></div>
+    </div>
+    <div style="margin-top:40px;">
+      <a href="index.html" class="back-btn">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Megha K. — UI/UX Designer</footer>
+
+</body>
+</html>
